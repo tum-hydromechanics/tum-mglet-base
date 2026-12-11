@@ -17,14 +17,14 @@ MODULE particle_io_mod
     ! int_stencils_t = INTEGER(intk), ALLOCATABLE :: arr(:) with destructor
     ! real_stencils_t = REAL(realk), ALLOCATABLE :: arr(:) with destructor
 
-    TYPE(int_stencils_t), ALLOCATABLE :: states_lists(:)
+    ! TYPE(int_stencils_t), ALLOCATABLE :: states_lists(:)
 
     TYPE(int_stencils_t), ALLOCATABLE :: ipart_lists(:)
-    TYPE(int_stencils_t), ALLOCATABLE :: igrid_lists(:)
-    TYPE(int_stencils_t), ALLOCATABLE :: islice_lists(:)
+    ! TYPE(int_stencils_t), ALLOCATABLE :: igrid_lists(:)
+    ! TYPE(int_stencils_t), ALLOCATABLE :: islice_lists(:)
 
-    TYPE(int_stencils_t), ALLOCATABLE :: gitstep_lists(:)
-    TYPE(int_stencils_t), ALLOCATABLE :: sitstep_lists(:)
+    ! TYPE(int_stencils_t), ALLOCATABLE :: gitstep_lists(:)
+    ! TYPE(int_stencils_t), ALLOCATABLE :: sitstep_lists(:)
 
     TYPE(real_stencils_t), ALLOCATABLE :: x_lists(:)
     TYPE(real_stencils_t), ALLOCATABLE :: y_lists(:)
@@ -102,14 +102,14 @@ CONTAINS
            nparticle = 0
         END IF
 
-        ALLOCATE(states_lists(nmygrids))
+        ! ALLOCATE(states_lists(nmygrids))
 
         ALLOCATE(ipart_lists(nmygrids))
-        ALLOCATE(igrid_lists(nmygrids))
-        ALLOCATE(islice_lists(nmygrids))
+        ! ALLOCATE(igrid_lists(nmygrids))
+        ! ALLOCATE(islice_lists(nmygrids))
 
-        ALLOCATE(gitstep_lists(nmygrids))
-        ALLOCATE(sitstep_lists(nmygrids))
+        ! ALLOCATE(gitstep_lists(nmygrids))
+        ! ALLOCATE(sitstep_lists(nmygrids))
 
         ALLOCATE(x_lists(nmygrids))
         ALLOCATE(y_lists(nmygrids))
@@ -140,14 +140,14 @@ CONTAINS
         ! Allocating space for the particles on each grid
         DO ig = 1, nmygrids
             npart = nparticle(ig)
-            ALLOCATE(states_lists(ig)%arr(npart))
+            ! ALLOCATE(states_lists(ig)%arr(npart))
 
             ALLOCATE(ipart_lists(ig)%arr(npart))
-            ALLOCATE(igrid_lists(ig)%arr(npart))
-            ALLOCATE(islice_lists(ig)%arr(npart))
+            ! ALLOCATE(igrid_lists(ig)%arr(npart))
+            ! ALLOCATE(islice_lists(ig)%arr(npart))
 
-            ALLOCATE(gitstep_lists(ig)%arr(npart))
-            ALLOCATE(sitstep_lists(ig)%arr(npart))
+            ! ALLOCATE(gitstep_lists(ig)%arr(npart))
+            ! ALLOCATE(sitstep_lists(ig)%arr(npart))
 
             ALLOCATE(x_lists(ig)%arr(npart))
             ALLOCATE(y_lists(ig)%arr(npart))
@@ -170,14 +170,14 @@ CONTAINS
                     icount(ig) = icount(ig) + 1
                     ic = icount(ig)
 
-                    states_lists(ig)%arr(ic) = plist%particles(ip)%state
+                    ! states_lists(ig)%arr(ic) = plist%particles(ip)%state
 
                     ipart_lists(ig)%arr(ic) = plist%particles(ip)%ipart
-                    igrid_lists(ig)%arr(ic) = plist%particles(ip)%igrid
-                    islice_lists(ig)%arr(ic) = plist%particles(ip)%islice
+                    ! igrid_lists(ig)%arr(ic) = plist%particles(ip)%igrid
+                    ! islice_lists(ig)%arr(ic) = plist%particles(ip)%islice
 
-                    gitstep_lists(ig)%arr(ic) = plist%particles(ip)%gitstep
-                    sitstep_lists(ig)%arr(ic) = plist%particles(ip)%sitstep
+                    ! gitstep_lists(ig)%arr(ic) = plist%particles(ip)%gitstep
+                    ! sitstep_lists(ig)%arr(ic) = plist%particles(ip)%sitstep
 
                     x_lists(ig)%arr(ic) = plist%particles(ip)%x
                     y_lists(ig)%arr(ic) = plist%particles(ip)%y
@@ -203,14 +203,14 @@ CONTAINS
 
         ! Using stencils infrastructure for parallel I/O
         ! (functions manage all grids of process)
-        CALL stencilio_write(file_id, 'state', states_lists)
+        ! CALL stencilio_write(file_id, 'state', states_lists)
 
         CALL stencilio_write(file_id, 'ipart', ipart_lists)
-        CALL stencilio_write(file_id, 'igrid', igrid_lists)
-        CALL stencilio_write(file_id, 'islice', islice_lists)
+        ! CALL stencilio_write(file_id, 'igrid', igrid_lists)
+        ! CALL stencilio_write(file_id, 'islice', islice_lists)
 
-        CALL stencilio_write(file_id, 'gitstep', gitstep_lists)
-        CALL stencilio_write(file_id, 'sitstep', sitstep_lists)
+        ! CALL stencilio_write(file_id, 'gitstep', gitstep_lists)
+        ! CALL stencilio_write(file_id, 'sitstep', sitstep_lists)
 
         CALL stencilio_write(file_id, 'x', x_lists)
         CALL stencilio_write(file_id, 'y', y_lists)
@@ -222,14 +222,14 @@ CONTAINS
         ! Deallocate all allocated attribute arrays
         DEALLOCATE(nparticle)
 
-        DEALLOCATE(states_lists)
+        ! DEALLOCATE(states_lists)
 
         DEALLOCATE(ipart_lists)
-        DEALLOCATE(igrid_lists)
-        DEALLOCATE(islice_lists)
+        ! DEALLOCATE(igrid_lists)
+        ! DEALLOCATE(islice_lists)
 
-        DEALLOCATE(gitstep_lists)
-        DEALLOCATE(sitstep_lists)
+        ! DEALLOCATE(gitstep_lists)
+        ! DEALLOCATE(sitstep_lists)
 
         DEALLOCATE(x_lists)
         DEALLOCATE(y_lists)
@@ -252,14 +252,14 @@ CONTAINS
         INTEGER(intk) :: ig, igrid, npart, n, addlen, cpart, i
 
         ! Function body
-        ALLOCATE(states_lists(nmygrids))
+        ! ALLOCATE(states_lists(nmygrids))
 
         ALLOCATE(ipart_lists(nmygrids))
-        ALLOCATE(igrid_lists(nmygrids))
-        ALLOCATE(islice_lists(nmygrids))
+        ! ALLOCATE(igrid_lists(nmygrids))
+        ! ALLOCATE(islice_lists(nmygrids))
 
-        ALLOCATE(gitstep_lists(nmygrids))
-        ALLOCATE(sitstep_lists(nmygrids))
+        ! ALLOCATE(gitstep_lists(nmygrids))
+        ! ALLOCATE(sitstep_lists(nmygrids))
 
         ALLOCATE(x_lists(nmygrids))
         ALLOCATE(y_lists(nmygrids))
@@ -267,14 +267,14 @@ CONTAINS
 
         ! Using stencils infrastructure for parallel I/O
         ! (functions manage all grids of process)
-        CALL stencilio_read(file_id, 'state', states_lists)
+        ! CALL stencilio_read(file_id, 'state', states_lists)
 
         CALL stencilio_read(file_id, 'ipart', ipart_lists)
-        CALL stencilio_read(file_id, 'igrid', igrid_lists)
-        CALL stencilio_read(file_id, 'islice', islice_lists)
+        ! CALL stencilio_read(file_id, 'igrid', igrid_lists)
+        ! CALL stencilio_read(file_id, 'islice', islice_lists)
 
-        CALL stencilio_read(file_id, 'gitstep', gitstep_lists)
-        CALL stencilio_read(file_id, 'sitstep', sitstep_lists)
+        ! CALL stencilio_read(file_id, 'gitstep', gitstep_lists)
+        ! CALL stencilio_read(file_id, 'sitstep', sitstep_lists)
 
         CALL stencilio_read(file_id, 'x', x_lists)
         CALL stencilio_read(file_id, 'y', y_lists)
@@ -286,8 +286,8 @@ CONTAINS
         ! Determine the number of particles
         npart = 0
         DO ig = 1, nmygrids
-            IF (ALLOCATED(states_lists(ig)%arr)) THEN
-                n = SIZE(states_lists(ig)%arr)
+            IF (ALLOCATED(ipart_lists(ig)%arr)) THEN
+                n = SIZE(ipart_lists(ig)%arr)
                 npart = npart + n
             END IF
         END DO
@@ -301,33 +301,33 @@ CONTAINS
         cpart = 0
         DO ig = 1, nmygrids
 
-            IF (.NOT. ALLOCATED(states_lists(ig)%arr)) THEN
+            IF (.NOT. ALLOCATED(ipart_lists(ig)%arr)) THEN
                 CYCLE
             END IF
 
-            DO i = 1, SIZE(states_lists(ig)%arr)
+            DO i = 1, SIZE(ipart_lists(ig)%arr)
 
                 ! Checking consistency
                 igrid = mygrids(ig)
-                IF (igrid_lists(ig)%arr(i) /= igrid) THEN
-                    WRITE(*,*) "Particle for wrong grid read in"
-                    CALL errr(__FILE__, __LINE__)
-                END IF
+                ! IF (igrid_lists(ig)%arr(i) /= igrid) THEN
+                !     WRITE(*,*) "Particle for wrong grid read in"
+                !     CALL errr(__FILE__, __LINE__)
+                ! END IF
 
                 ! Incrementing the particle counter
                 cpart = cpart + 1
 
                 ! Inserting the particle data
 
-                plist%particles(cpart)%state = states_lists(ig)%arr(i)
+                ! plist%particles(cpart)%state = states_lists(ig)%arr(i)
 
                 plist%particles(cpart)%ipart = ipart_lists(ig)%arr(i)
                 plist%particles(cpart)%iproc = myid
-                plist%particles(cpart)%igrid = igrid_lists(ig)%arr(i)
-                plist%particles(cpart)%islice = islice_lists(ig)%arr(i)
+                ! plist%particles(cpart)%igrid = igrid_lists(ig)%arr(i)
+                ! plist%particles(cpart)%islice = islice_lists(ig)%arr(i)
 
-                plist%particles(cpart)%gitstep = gitstep_lists(ig)%arr(i)
-                plist%particles(cpart)%sitstep = sitstep_lists(ig)%arr(i)
+                ! plist%particles(cpart)%gitstep = gitstep_lists(ig)%arr(i)
+                ! plist%particles(cpart)%sitstep = sitstep_lists(ig)%arr(i)
 
                 plist%particles(cpart)%x = x_lists(ig)%arr(i)
                 plist%particles(cpart)%y = y_lists(ig)%arr(i)
@@ -355,14 +355,14 @@ CONTAINS
         END IF
 
         ! Deallocate all allocated attribute arrays
-        DEALLOCATE(states_lists)
+        ! DEALLOCATE(states_lists)
 
         DEALLOCATE(ipart_lists)
-        DEALLOCATE(igrid_lists)
-        DEALLOCATE(islice_lists)
+        ! DEALLOCATE(igrid_lists)
+        ! DEALLOCATE(islice_lists)
 
-        DEALLOCATE(gitstep_lists)
-        DEALLOCATE(sitstep_lists)
+        ! DEALLOCATE(gitstep_lists)
+        ! DEALLOCATE(sitstep_lists)
 
         DEALLOCATE(x_lists)
         DEALLOCATE(y_lists)

@@ -152,11 +152,12 @@ CONTAINS
             psnapshot_info%counter = psnapshot_info%counter + 1_intk
 
             ! Racing condition is prevented within the create_psnapshot_subfolder routine
-            CALL create_psnapshot_subfolder()
+            ! Following function calls are commented out to prevent writing the VTK files
+            ! CALL create_psnapshot_subfolder()
 
-            CALL write_psnapshot_piece()
+            ! CALL write_psnapshot_piece()
 
-            CALL write_psnapshot_master(timeph)
+            ! CALL write_psnapshot_master(timeph)
 
             ! YS: h5 snapshot
             WRITE(filename, '("Particle_Snapshots/psnapshot_", I8.8, ".h5")') ittot
